@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{% if object %}Kitobni tahrirlash{% else %}Yangi kitob{% endif %}</title>
+    <style>
+        body { font-family: Inter, Helvetica, Arial, sans-serif; margin: 0; background: #f8fafc; color: #1f2937; }
+        .box { max-width: 620px; margin: 32px auto; padding: 22px; background: #fff; border-radius: 10px; box-shadow: 0 8px 24px rgba(15,23,42,.09); }
+        h1{ margin-bottom: 16px; font-size: 24px; }
+        label{ display:block; margin-top: 13px; font-weight:600; }
+        input, textarea{ width:100%; padding:10px 12px; margin-top:6px; border:1px solid #d1d5db; border-radius:8px; font-size: 15px; }
+        textarea{ min-height:120px; resize: vertical; }
+        .buttons{ margin-top: 18px; display:flex; gap:10px; }
+        button, a{ border:none; border-radius:8px; padding:10px 14px; font-weight:600; text-decoration:none; }
+        button { background:#2563eb; color:#fff; cursor:pointer; }
+        button:hover { background:#1d4ed8; }
+        a { background:#e5e7eb; color:#1f2937; }
+    </style>
+</head>
+<body>
+<div class="box">
+    <h1>{% if object %}Kitobni tahrirlash{% else %}Yangi kitob qo'shish{% endif %}</h1>
+    <form method="post">{% csrf_token %}
+        {{ form.non_field_errors }}
+        <label for="id_title">Sarlavha</label>
+        {{ form.title }}
+
+        <label for="id_author">Muallif</label>
+        {{ form.author }}
+
+        <label for="id_description">Tavsif</label>
+        {{ form.description }}
+
+        <div class="buttons">
+            <button type="submit">Saqlash</button>
+            <a href="{% url 'book_list' %}">Bekor qilish</a>
+        </div>
+    </form>
+</div>
+</body>
+</html>

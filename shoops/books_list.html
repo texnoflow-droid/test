@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kitoblar ro‘yxati</title>
+    <style>
+        body { font-family: Inter, Helvetica, Arial, sans-serif; margin: 0; padding: 0; background: #f2f4f8; color: #1f2937; }
+        .container { max-width: 840px; margin: 24px auto; padding: 18px; background: #fff; border-radius: 10px; box-shadow: 0 6px 18px rgba(15,23,42,.08); }
+        h1{ margin:0 0 14px; font-size:24px; }
+        .toolbar{ display:flex; flex-wrap:wrap; gap:10px; margin-bottom:16px; }
+        .toolbar input { flex:1; min-width:180px; padding:10px 12px; border:1px solid #d1d5db; border-radius:8px; }
+        .toolbar button, .toolbar a.button { color:#fff; background:#2563eb; border:none; border-radius:8px; padding:10px 14px; text-decoration:none; }
+        .toolbar a.button:hover, .toolbar button:hover { background:#1d4ed8; }
+        .book-list{ list-style:none; padding:0; margin:0; }
+        .book-item{ display:flex; justify-content:space-between; align-items:center; padding:10px 12px; border-bottom:1px solid #e5e7eb; }
+        .book-item:last-child{ border-bottom:0; }
+        .book-title{ font-weight:600; }
+        .actions a{ margin-left:8px; color:#2563eb; text-decoration:none; font-size:14px; }
+        .actions a:hover{ text-decoration:underline; }
+        .empty{ color:#6b7280; padding:12px 0; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Kitoblar ro‘yxati</h1>
+    <form action="" method="get" class="toolbar">
+        <input name="q" type="text" placeholder="Kitob qidirish..." value="{{ request.GET.q|default_if_none:'' }}"/>
+        <button type="submit">Qidirish</button>
+        <a href="{% url 'book_create' %}" class="button">+ Yangi</a>
+    </form>
+
+    <ul class="book-list">
+        {% for book in books %}
+            <li class="book-item">
+                <div>
+                    <div class="book-title">{{ book.title }}</div>
+                    <div>{{ book.author }}</div>
+                </div>
+                <div class="actions">
+                    <a href="{% url 'book_update' book.pk %}">Tahrirlash</a>
+                    <a href="{% url 'book_delete' book.pk %}">O'chirish</a>
+                </div>
+            </li>
+        {% empty %}
+            <li class="empty">Hech narsa topilmadi.</li>
+        {% endfor %}
+    </ul>
+</div>
+</body>
+</html>
